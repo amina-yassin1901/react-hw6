@@ -9,8 +9,10 @@ function UserProfile() {
   async function fetchUser() {
     try {
       setLoading(true);
-      const response = await axios.get("https://randomuser.me/api");
-      setUser(response.data.results[0]);
+      const response = await axios.get(
+        "https://randomuser.me/api/0.8/?results=1",
+      );
+      setUser(response.data.results[0].user);
     } catch (error) {
       console.log(error);
     } finally {
@@ -28,7 +30,7 @@ function UserProfile() {
 
   return (
     <div className={styles.user}>
-      <img src={user.picture.medium} alt="avatar" />
+      <img className={styles.img} src={user.picture.medium} alt="avatar" />
       <h2 className={styles.name}>
         {user.name.first} {user.name.last}
       </h2>
